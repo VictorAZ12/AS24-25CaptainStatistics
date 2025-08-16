@@ -37,6 +37,7 @@ class Visualization:
     def __init__(self):
         # 设置样式
         sns.set_style("whitegrid")
+        self.streamers = ['嘉然', '乃琳', '贝拉']
         self.colors = {
             '嘉然': '#FF6B6B',
             '乃琳': '#B19CD9',
@@ -397,6 +398,142 @@ class Visualization:
         ax4.invert_yaxis()
         
         plt.suptitle('User Loyalty Comprehensive Analysis', fontsize=16, fontweight='bold')
+        plt.tight_layout()
+        
+        if save_path:
+            plt.savefig(save_path, dpi=300, bbox_inches='tight')
+        
+        return fig
+    
+    def create_captain_overlap_pie_charts(self, overlap_data: Dict[str, Dict], year: int, save_path: str = None):
+        """创建舰长重叠饼图 - 显示每个主播的舰长中有多少与其他主播重叠"""
+        fig, axes = plt.subplots(1, 3, figsize=(18, 6))
+        
+        colors = ['#FF9999', '#66B2FF', '#99FF99', '#FFCC99', '#FF99CC', '#99FFCC']
+        
+        for idx, streamer in enumerate(self.streamers):
+            ax = axes[idx]
+            
+            if streamer not in overlap_data or not overlap_data[streamer]:
+                ax.text(0.5, 0.5, 'No Data', ha='center', va='center', fontsize=14)
+                ax.set_title(f'{self.translate_to_english(streamer)} ({year})')
+                continue
+            
+            data = overlap_data[streamer]
+            counts = data['counts']
+            percentages = data['percentages']
+            
+            # 准备饼图数据 - 排除总数
+            labels = []
+            values = []
+            colors_used = []
+            
+            # 定义标签映射
+            label_mapping = {
+                '仅目标主播': f'Only {self.translate_to_english(streamer)}',
+                '三位都有': 'All Three',
+                '仅与嘉然重叠': 'Only + Diana',
+                '仅与乃琳重叠': 'Only + Eileen', 
+                '仅与贝拉重叠': 'Only + Bella'
+            }
+            
+            color_idx = 0
+            for key, value in counts.items():
+                if key != '总数' and value > 0:
+                    # 翻译标签
+                    if key in label_mapping:
+                        label = label_mapping[key]
+                    else:
+                        # 处理动态生成的标签
+                        if '仅与' in key and '重叠' in key:
+                            other_streamer = key.replace('仅与', '').replace('重叠', '')
+                            other_en = self.translate_to_english(other_streamer)
+                            label = f'Only + {other_en}'
+                        else:
+                            label = key
+                    
+                    labels.append(f'{label}\n{value} ({percentages[key]:.1f}%)')
+                    values.append(value)
+                    colors_used.append(colors[color_idx % len(colors)])
+                    color_idx += 1
+            
+            if values:
+                ax.pie(values, labels=labels, colors=colors_used, 
+                       autopct='', startangle=90)
+            
+            ax.set_title(f'{self.translate_to_english(streamer)} Captains ({year})\nTotal: {counts["总数"]}', 
+                        fontsize=12, fontweight='bold')
+        
+        plt.suptitle(f'{year} Captain Overlap Analysis by Streamer', fontsize=16, fontweight='bold')
+        plt.tight_layout()
+        
+        if save_path:
+            plt.savefig(save_path, dpi=300, bbox_inches='tight')
+        
+        return fig
+    
+    def create_cross_streamer_combinations_chart(self, combinations_data: Dict, year: int, save_path: str = None):
+        """创建跨主播组合统计图"""
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6))
+        
+        # 准备数据
+        single_support = {}
+        dual_support = {}
+        
+        for key, value in combinations_data.items():
+            if key.startswith('仅'):
+                streamer = key.replace('仅', '')
+                single_support[self.translate_to_english(streamer)] = value
+            elif '+' in key and key != '三位都支持':
+                streamers = key.split('+')
+                en_key = f"{self.translate_to_english(streamers[0])}+{self.translate_to_english(streamers[1])}"
+                dual_support[en_key] = value
+        
+        # 左图：单支持 vs 多支持概览
+        overview_labels = ['Single Support', 'Dual Support', 'All Three Support']
+        overview_values = [
+            sum(single_support.values()),
+            sum(dual_support.values()),
+            combinations_data['三位都支持']
+        ]
+        
+        colors1 = ['#FFB6C1', '#DDA0DD', '#98FB98']
+        
+        wedges, texts, autotexts = ax1.pie(overview_values, labels=overview_labels, autopct='%1.1f%%', 
+                                          colors=colors1, startangle=90)
+        
+        # 添加具体数字
+        for i, (wedge, text, autotext) in enumerate(zip(wedges, texts, autotexts)):
+            autotext.set_text(f'{overview_values[i]}\n({autotext.get_text()})')
+        
+        ax1.set_title(f'{year} Support Pattern Overview\nTotal Users: {combinations_data["总独立用户"]}', 
+                     fontsize=12, fontweight='bold')
+        
+        # 右图：详细组合
+        all_labels = []
+        all_values = []
+        all_colors = []
+        
+        # 添加单支持数据
+        for label, value in single_support.items():
+            all_labels.append(f'Only {label}\n{value}')
+            all_values.append(value)
+            all_colors.append('#FFB6C1')
+        
+        # 添加双支持数据
+        for label, value in dual_support.items():
+            all_labels.append(f'{label}\n{value}')
+            all_values.append(value)
+            all_colors.append('#DDA0DD')
+        
+        # 添加三支持数据
+        all_labels.append(f'All Three\n{combinations_data["三位都支持"]}')
+        all_values.append(combinations_data['三位都支持'])
+        all_colors.append('#98FB98')
+        
+        ax2.pie(all_values, labels=all_labels, colors=all_colors, startangle=90)
+        ax2.set_title(f'{year} Detailed Support Combinations', fontsize=12, fontweight='bold')
+        
         plt.tight_layout()
         
         if save_path:

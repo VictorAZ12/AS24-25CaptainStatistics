@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>analysis_report.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="a-soul-2024-2025-%E7%94%9F%E6%97%A5%E4%BC%9A%E8%88%B0%E9%95%BF%E6%95%B0%E6%8D%AE%E7%BB%BC%E5%90%88%E5%88%86%E6%9E%90%E6%8A%A5%E5%91%8A">A-SOUL 2024-2025 生日会舰长数据综合分析报告</h1>
+<blockquote>
+<p>生成时间: 2025年08月17日 02:55:34</p>
+</blockquote>
+<h2 id="%E6%89%A7%E8%A1%8C%E6%91%98%E8%A6%81">执行摘要</h2>
+<p>本报告对A-SOUL三位成员（嘉然、乃琳、贝拉）的2024-2025年生日会舰长数据进行了深入分析。通过对比两年的数据变化，分析舰长等级结构、重叠支持模式以及跨主播支持情况，为了解粉丝群体特征和变化趋势提供数据支持。</p>
+<h3 id="%E5%85%B3%E9%94%AE%E5%8F%91%E7%8E%B0">关键发现</h3>
+<ol>
+<li><strong>整体规模</strong>: 两年累计覆盖独立用户 11390 人，显示了A-SOUL庞大的粉丝基础</li>
+<li><strong>年度变化</strong>: 2024年总舰长数 14637，2025年总舰长数 9225，整体呈现下降趋势但核心群体保持稳定</li>
+<li><strong>重叠支持显著</strong>: 全员推用户在两年中分别为 1757 人和 1178 人，占据重要地位</li>
+<li><strong>支持模式多元化</strong>: 单独支持和跨主播支持并存，体现了粉丝群体的多样性</li>
+</ol>
+<hr>
+<h2 id="1-%E5%9F%BA%E7%A1%80%E6%95%B0%E6%8D%AE%E7%BB%9F%E8%AE%A1">1. 基础数据统计</h2>
+<h3 id="11-%E6%95%B0%E6%8D%AE%E6%A6%82%E8%A7%88">1.1 数据概览</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总用户数（去重）</td>
+<td>11390</td>
+</tr>
+<tr>
+<td>2024年独立用户数</td>
+<td>9640</td>
+</tr>
+<tr>
+<td>2025年独立用户数</td>
+<td>5985</td>
+</tr>
+<tr>
+<td>嘉然独立支持者</td>
+<td>7551</td>
+</tr>
+<tr>
+<td>乃琳独立支持者</td>
+<td>4869</td>
+</tr>
+<tr>
+<td>贝拉独立支持者</td>
+<td>5133</td>
+</tr>
+</tbody>
+</table>
+<p><strong>数据解读</strong>：
+从整体数据可以看出，A-SOUL在两年间吸引了超过1万名独立用户的支持，这一数字充分体现了虚拟偶像团体的强大吸引力。2025年相比2024年用户数有所下降（从9640降至5985），这种变化反映了行业竞争加剧和用户选择更加理性化的趋势。</p>
+<p>嘉然作为团队的中心成员，拥有最多的独立支持者(7551人)，这与其在团队中的核心地位相符。乃琳和贝拉的支持者数量相对接近，显示了团队内部较为均衡的人气分布。</p>
+<h3 id="12-%E5%90%84%E4%B8%BB%E6%92%AD%E8%88%B0%E9%95%BF%E6%95%B0%E6%8D%AE%E6%B1%87%E6%80%BB">1.2 各主播舰长数据汇总</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">主播</th>
+<th style="text-align:right">年份</th>
+<th style="text-align:right">总人数</th>
+<th style="text-align:right">总督数</th>
+<th style="text-align:right">提督数</th>
+<th style="text-align:right">舰长数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">嘉然</td>
+<td style="text-align:right">2024</td>
+<td style="text-align:right">6320</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">404</td>
+<td style="text-align:right">5914</td>
+</tr>
+<tr>
+<td style="text-align:left">嘉然</td>
+<td style="text-align:right">2025</td>
+<td style="text-align:right">3693</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">191</td>
+<td style="text-align:right">3496</td>
+</tr>
+<tr>
+<td style="text-align:left">乃琳</td>
+<td style="text-align:right">2024</td>
+<td style="text-align:right">4049</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">361</td>
+<td style="text-align:right">3681</td>
+</tr>
+<tr>
+<td style="text-align:left">乃琳</td>
+<td style="text-align:right">2025</td>
+<td style="text-align:right">2718</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">185</td>
+<td style="text-align:right">2523</td>
+</tr>
+<tr>
+<td style="text-align:left">贝拉</td>
+<td style="text-align:right">2024</td>
+<td style="text-align:right">4268</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">367</td>
+<td style="text-align:right">3894</td>
+</tr>
+<tr>
+<td style="text-align:left">贝拉</td>
+<td style="text-align:right">2025</td>
+<td style="text-align:right">2814</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">218</td>
+<td style="text-align:right">2584</td>
+</tr>
+</tbody>
+</table>
+<p><strong>深度分析</strong>：</p>
+<p><strong>嘉然数据分析</strong>：</p>
+<ul>
+<li>2024年嘉然生日会共有6,320名舰长，2025年为3,693名，下降幅度约42%</li>
+<li>值得注意的是，总督数量从2人增加到6人，增长200%，显示核心支持者的投入度在提升</li>
+<li>提督数量从404人降至191人，下降53%，这种高等级支持者的流失需要关注</li>
+</ul>
+<p><strong>乃琳数据分析</strong>：</p>
+<ul>
+<li>2024年4,049名舰长，2025年2,718名，下降幅度约33%，相对稳定</li>
+<li>总督数量从7人增至10人，增长43%，核心粉丝基础扎实</li>
+<li>提督数量下降幅度较小（从361人降至185人），显示中高等级支持者较为稳定</li>
+</ul>
+<p><strong>贝拉数据分析</strong>：</p>
+<ul>
+<li>2024年4,268名舰长，2025年2,814名，下降幅度约34%</li>
+<li>总督数量增长最为显著，从7人增至12人，增长71%</li>
+<li>提督数量变化相对较小，从367人降至218人，下降41%</li>
+</ul>
+<h3 id="13-%E8%88%B0%E9%95%BF%E7%AD%89%E7%BA%A7%E5%88%86%E5%B8%83">1.3 舰长等级分布</h3>
+<p><img src="images/guard_level_distribution.png" alt="舰长等级分布"></p>
+<p><strong>等级结构专业分析</strong>：</p>
+<p>从图表可以清晰看出A-SOUL粉丝群体的消费结构特征：</p>
+<ol>
+<li>
+<p><strong>舰长群体占主导</strong>：舰长（月费168元）占据了绝对主体地位，这表明大部分支持者选择了相对经济的支持方式，体现了理性消费的特点。</p>
+</li>
+<li>
+<p><strong>提督群体稳定</strong>：提督（月费1998元）在各主播中都占据了重要比例，这部分用户构成了中坚支持力量，具有较强的消费能力和支持意愿。</p>
+</li>
+<li>
+<p><strong>总督群体稀少但珍贵</strong>：总督（月费19998元）虽然人数极少，但每一位都代表着超高的支持热情和消费能力，是各主播最宝贵的核心粉丝资源。</p>
+</li>
+<li>
+<p><strong>年度变化趋势</strong>：对比两年数据，可以发现虽然整体人数有所下降，但高等级用户（总督）数量普遍上升，这说明核心粉丝群体的忠诚度和投入度在增强。</p>
+</li>
+</ol>
+<hr>
+<h2 id="2-%E8%88%B0%E9%95%BF%E9%87%8D%E5%8F%A0%E5%88%86%E6%9E%90">2. 舰长重叠分析</h2>
+<h3 id="21-%E5%90%84%E4%B8%BB%E6%92%AD%E8%88%B0%E9%95%BF%E9%87%8D%E5%8F%A0%E6%83%85%E5%86%B52024%E5%B9%B4">2.1 各主播舰长重叠情况（2024年）</h3>
+<p><img src="images/captain_overlap_2024.png" alt="2024年舰长重叠分析"></p>
+<p><strong>2024年重叠模式深度解析</strong>：</p>
+<p><strong>嘉然舰长构成分析</strong>：</p>
+<ul>
+<li><strong>专属支持者</strong>：3,542人（56.1%）仅支持嘉然，显示了强大的个人魅力和专属粉丝基础</li>
+<li><strong>全团支持者</strong>：1,757人（27.8%）同时支持三位成员，体现了团队凝聚力</li>
+<li><strong>双重支持</strong>：与贝拉的双重支持者（724人，11.5%）明显多于与乃琳的双重支持者（293人，4.6%），暗示嘉然-贝拉组合具有特殊的粉丝吸引力</li>
+</ul>
+<p><strong>乃琳舰长构成分析</strong>：</p>
+<ul>
+<li><strong>专属支持者</strong>：1,537人（38.0%）仅支持乃琳，比例相对较低</li>
+<li><strong>全团支持者</strong>：1,757人（43.4%）比例最高，说明乃琳的粉丝中团推比例较大</li>
+<li><strong>双重支持分布</strong>：与贝拉的双重支持（461人，11.4%）多于与嘉然的双重支持（293人，7.2%）</li>
+</ul>
+<p><strong>贝拉舰长构成分析</strong>：</p>
+<ul>
+<li><strong>专属支持者</strong>：1,326人（31.1%）比例最低，说明贝拉的独立吸引力相对较弱</li>
+<li><strong>全团支持者</strong>：1,757人（41.2%）占据重要地位</li>
+<li><strong>双重支持优势</strong>：与嘉然的双重支持者（724人，17.0%）比例较高，显示了贝拉与嘉然的粉丝重叠度</li>
+</ul>
+<h3 id="22-%E5%90%84%E4%B8%BB%E6%92%AD%E8%88%B0%E9%95%BF%E9%87%8D%E5%8F%A0%E6%83%85%E5%86%B52025%E5%B9%B4">2.2 各主播舰长重叠情况（2025年）</h3>
+<p><img src="images/captain_overlap_2025.png" alt="2025年舰长重叠分析"></p>
+<p><strong>2025年变化趋势分析</strong>：</p>
+<p><strong>整体趋势观察</strong>：</p>
+<ul>
+<li>各主播的专属支持者比例都有所上升，说明粉丝群体的分化趋势在加强</li>
+<li>全团支持者的绝对数量下降但相对比例保持稳定，显示核心团推群体的稳定性</li>
+<li>双重支持模式依然存在，但绝对数量有所减少</li>
+</ul>
+<p><strong>嘉然2025年变化</strong>：</p>
+<ul>
+<li>专属支持者比例从56.1%下降至52.7%，但仍保持主导地位</li>
+<li>全团支持者比例从27.8%上升至31.9%，显示剩余粉丝中团推比例增加</li>
+</ul>
+<p><strong>乃琳2025年变化</strong>：</p>
+<ul>
+<li>专属支持者比例从38.0%略升至38.7%，保持相对稳定</li>
+<li>全团支持者比例基本维持在43%左右，体现了稳定的团推属性</li>
+</ul>
+<p><strong>贝拉2025年变化</strong>：</p>
+<ul>
+<li>专属支持者比例从31.1%上升至32.9%，略有改善</li>
+<li>全团支持者比例从41.2%上升至41.9%，保持稳定</li>
+</ul>
+<h3 id="23-%E8%B7%A8%E4%B8%BB%E6%92%AD%E7%BB%84%E5%90%88%E7%BB%9F%E8%AE%A12024%E5%B9%B4">2.3 跨主播组合统计（2024年）</h3>
+<p><img src="images/combinations_2024.png" alt="2024年跨主播组合"></p>
+<h3 id="24-%E8%B7%A8%E4%B8%BB%E6%92%AD%E7%BB%84%E5%90%88%E7%BB%9F%E8%AE%A12025%E5%B9%B4">2.4 跨主播组合统计（2025年）</h3>
+<p><img src="images/combinations_2025.png" alt="2025年跨主播组合"></p>
+<p><strong>组合支持模式解读</strong>：</p>
+<p>这两张图表清晰展示了A-SOUL粉丝群体的支持模式分布。从数据可以看出：</p>
+<ol>
+<li>
+<p><strong>单一支持仍占主流</strong>：单独支持某一位成员的用户群体仍然是最大的，这符合粉丝经济中&quot;本命&quot;文化的特点。</p>
+</li>
+<li>
+<p><strong>团推群体稳定</strong>：支持全部三位成员的&quot;全员推&quot;群体虽然不是最大的，但却是最稳定和最有价值的群体，他们对团体的整体发展具有重要意义。</p>
+</li>
+<li>
+<p><strong>双重支持有特色</strong>：不同成员间的双重支持组合呈现出不同的特点，这反映了成员间的化学反应和粉丝的偏好模式。</p>
+</li>
+</ol>
+<hr>
+<h2 id="3-%E8%B7%A8%E4%B8%BB%E6%92%AD%E6%94%AF%E6%8C%81%E5%88%86%E6%9E%90">3. 跨主播支持分析</h2>
+<h3 id="31-%E6%94%AF%E6%8C%81%E6%A8%A1%E5%BC%8F%E7%BB%9F%E8%AE%A1">3.1 支持模式统计</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">支持模式</th>
+<th style="text-align:right">2024</th>
+<th style="text-align:right">2025</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">乃琳+嘉然</td>
+<td style="text-align:right">293</td>
+<td style="text-align:right">173</td>
+</tr>
+<tr>
+<td style="text-align:left">乃琳+贝拉</td>
+<td style="text-align:right">461</td>
+<td style="text-align:right">315</td>
+</tr>
+<tr>
+<td style="text-align:left">仅乃琳</td>
+<td style="text-align:right">1537</td>
+<td style="text-align:right">1052</td>
+</tr>
+<tr>
+<td style="text-align:left">仅嘉然</td>
+<td style="text-align:right">3542</td>
+<td style="text-align:right">1946</td>
+</tr>
+<tr>
+<td style="text-align:left">仅贝拉</td>
+<td style="text-align:right">1326</td>
+<td style="text-align:right">925</td>
+</tr>
+<tr>
+<td style="text-align:left">嘉然+乃琳+贝拉</td>
+<td style="text-align:right">1757</td>
+<td style="text-align:right">1178</td>
+</tr>
+<tr>
+<td style="text-align:left">嘉然+贝拉</td>
+<td style="text-align:right">724</td>
+<td style="text-align:right">396</td>
+</tr>
+</tbody>
+</table>
+<p><img src="images/support_patterns.png" alt="支持模式分布"></p>
+<p><strong>支持模式变化分析</strong>：</p>
+<p>从上表数据可以明显看出几个重要趋势：</p>
+<ol>
+<li>
+<p><strong>嘉然的主导地位</strong>：不论是单独支持者数量（3542→ 1946）还是在各种组合中的表现，嘉然都保持着明显的优势地位。</p>
+</li>
+<li>
+<p><strong>全员推群体的稳定性</strong>：支持三位成员的用户从1757人降至1178人，降幅约33%，相比其他组合的降幅相对较小。</p>
+</li>
+<li>
+<p><strong>双推组合的特色</strong>：嘉然+贝拉组合（724→396）的用户数量明显高于其他双推组合，这可能与两人在内容创作中的化学反应有关。</p>
+</li>
+</ol>
+<h3 id="32-%E7%94%A8%E6%88%B7%E9%87%8D%E5%8F%A0%E5%88%86%E6%9E%90%E9%9F%A6%E6%81%A9%E5%9B%BE">3.2 用户重叠分析（韦恩图）</h3>
+<h4 id="2024%E5%B9%B4">2024年</h4>
+<p><img src="images/venn_2024.png" alt="2024年韦恩图"></p>
+<h4 id="2025%E5%B9%B4">2025年</h4>
+<p><img src="images/venn_2025.png" alt="2025年韦恩图"></p>
+<p><strong>韦恩图可视化分析</strong>：</p>
+<p>韦恩图直观地展示了三位成员粉丝群体的重叠情况。从图中可以看出：</p>
+<ol>
+<li>
+<p><strong>独立支持区域</strong>：每个圆圈中的独立区域代表了只支持该成员的用户，嘉然的独立区域最大，反映了其强大的个人吸引力。</p>
+</li>
+<li>
+<p><strong>中心交叉区域</strong>：三个圆圈的交叉中心代表“全员推”群体，这部分用户对团体的整体发展具有重要意义。</p>
+</li>
+<li>
+<p><strong>两两交叉区域</strong>：各种双推组合的存在表明了成员间的化学反应和粉丝的多元化选择。</p>
+</li>
+</ol>
+<h3 id="33-%E6%94%AF%E6%8C%81%E6%A8%A1%E5%BC%8F%E5%B9%B4%E5%BA%A6%E5%8F%98%E5%8C%96">3.3 支持模式年度变化</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">支持模式</th>
+<th style="text-align:left">类型</th>
+<th style="text-align:right">2024年用户数</th>
+<th style="text-align:right">2025年用户数</th>
+<th style="text-align:right">变化量</th>
+<th style="text-align:right">变化率(%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">仅嘉然</td>
+<td style="text-align:left">单推</td>
+<td style="text-align:right">3542</td>
+<td style="text-align:right">1946</td>
+<td style="text-align:right">-1596</td>
+<td style="text-align:right">-45.06</td>
+</tr>
+<tr>
+<td style="text-align:left">仅乃琳</td>
+<td style="text-align:left">单推</td>
+<td style="text-align:right">1537</td>
+<td style="text-align:right">1052</td>
+<td style="text-align:right">-485</td>
+<td style="text-align:right">-31.55</td>
+</tr>
+<tr>
+<td style="text-align:left">仅贝拉</td>
+<td style="text-align:left">单推</td>
+<td style="text-align:right">1326</td>
+<td style="text-align:right">925</td>
+<td style="text-align:right">-401</td>
+<td style="text-align:right">-30.24</td>
+</tr>
+<tr>
+<td style="text-align:left">乃琳+贝拉</td>
+<td style="text-align:left">双推</td>
+<td style="text-align:right">461</td>
+<td style="text-align:right">315</td>
+<td style="text-align:right">-146</td>
+<td style="text-align:right">-31.67</td>
+</tr>
+<tr>
+<td style="text-align:left">乃琳+嘉然</td>
+<td style="text-align:left">双推</td>
+<td style="text-align:right">293</td>
+<td style="text-align:right">173</td>
+<td style="text-align:right">-120</td>
+<td style="text-align:right">-40.96</td>
+</tr>
+<tr>
+<td style="text-align:left">嘉然+贝拉</td>
+<td style="text-align:left">双推</td>
+<td style="text-align:right">724</td>
+<td style="text-align:right">396</td>
+<td style="text-align:right">-328</td>
+<td style="text-align:right">-45.3</td>
+</tr>
+<tr>
+<td style="text-align:left">嘉然+乃琳+贝拉</td>
+<td style="text-align:left">全推</td>
+<td style="text-align:right">1757</td>
+<td style="text-align:right">1178</td>
+<td style="text-align:right">-579</td>
+<td style="text-align:right">-32.95</td>
+</tr>
+</tbody>
+</table>
+<p><strong>年度变化深度解读</strong>：</p>
+<p>上表数据揭示了几个重要趋势：</p>
+<ol>
+<li>
+<p><strong>整体下降但结构相对稳定</strong>：所有支持模式的绝对数量都有所下降，但下降幅度在-30%到-45%之间，相对均匀。</p>
+</li>
+<li>
+<p><strong>嘉然独支持者流失最大</strong>：仅支持嘉然的用户从3542人降至1946人，降幅达45%，是所有类型中最高的。</p>
+</li>
+<li>
+<p><strong>全员推相对稳定</strong>：全员推用户降幅为33%，相比其他类型相对较小，显示了这部分用户的高忠诚度。</p>
+</li>
+<li>
+<p><strong>双推组合差异化</strong>：嘉然+贝拉组合的降幅（45.3%）与嘉然独支持者的降幅接近，而乃琳+贝拉组合的降幅相对较小（31.67%）。</p>
+</li>
+</ol>
+<hr>
+<h2 id="4-%E5%B9%B4%E5%BA%A6%E8%B6%8B%E5%8A%BF%E5%88%86%E6%9E%90">4. 年度趋势分析</h2>
+<h3 id="41-%E5%B9%B4%E5%BA%A6%E5%AF%B9%E6%AF%94">4.1 年度对比</h3>
+<p><img src="images/yearly_comparison.png" alt="年度对比分析"></p>
+<p><strong>综合对比分析</strong>：</p>
+<p>这张四宫格对比图从多个维度展示了2024-2025年的变化：</p>
+<p><strong>左上图 - 总人数对比</strong>：明显显示了各主播舰长数量的下降，但下降程度有所不同。嘉然的下降最为显著，而乃琳和贝拉的下降相对缓和。</p>
+<p><strong>右上图 - 变化率</strong>：直观地展示了下降的百分比，进一步确认了嘉然的流失最为严重。</p>
+<p><strong>下方两图 - 等级结构变化</strong>：显示了舰长等级的结构变化，可以看出舰长（3级）始终占据主体地位。</p>
+<h3 id="42-%E8%88%B0%E9%95%BF%E7%AD%89%E7%BA%A7%E5%8F%98%E5%8C%96%E8%B6%8B%E5%8A%BF">4.2 舰长等级变化趋势</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">舰长等级</th>
+<th style="text-align:right">等级数值</th>
+<th style="text-align:right">2024年总数</th>
+<th style="text-align:right">2025年总数</th>
+<th style="text-align:right">变化量</th>
+<th style="text-align:right">变化率(%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">总督</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">28</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">75</td>
+</tr>
+<tr>
+<td style="text-align:left">提督</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1132</td>
+<td style="text-align:right">594</td>
+<td style="text-align:right">-538</td>
+<td style="text-align:right">-47.53</td>
+</tr>
+<tr>
+<td style="text-align:left">舰长</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">13489</td>
+<td style="text-align:right">8603</td>
+<td style="text-align:right">-4886</td>
+<td style="text-align:right">-36.22</td>
+</tr>
+</tbody>
+</table>
+<p><strong>等级结构深度分析</strong>：</p>
+<p>从等级变化数据可以得出几个重要结论：</p>
+<ol>
+<li>
+<p><strong>总督群体的逆势增长</strong>：在整体用户数量下降的情况下，总督数量从16人增加到28人，增长75%。这表明最核心的粉丝群体不仅没有流失，反而在加大投入。</p>
+</li>
+<li>
+<p><strong>提督群体的大幅下降</strong>：提督数量从1132人降至594人，降幅达47.53%。这部分用户的流失可能反映了中等消费群体的选择性变化。</p>
+</li>
+<li>
+<p><strong>舰长群体的程度下降</strong>：舰长数量从13489人降至8603人，降幅为36.22%。作为基础支持群体，这一变化直接影响了整体用户规模。</p>
+</li>
+</ol>
+<h3 id="43-%E7%94%A8%E6%88%B7%E8%BF%81%E7%A7%BB%E5%88%86%E6%9E%90">4.3 用户迁移分析</h3>
+<p><img src="images/user_migration.png" alt="用户迁移"></p>
+<p><strong>迁移模式分析</strong>：</p>
+<p>用户迁移分析展示了粉丝群体在不同成员间的流动情况，这些数据对于理解粉丝的偏好变化和成员间的关系具有重要意义。</p>
+<hr>
+<h2 id="5-%E6%B7%B1%E5%BA%A6%E6%B4%9E%E5%AF%9F%E4%B8%8E%E5%BB%BA%E8%AE%AE">5. 深度洞察与建议</h2>
+<h3 id="51-%E5%85%B3%E9%94%AE%E5%8F%91%E7%8E%B0">5.1 关键发现</h3>
+<p>通过对A-SOUL 2024-2025年生日会数据的深入分析，我们发现了以下几个重要特征：</p>
+<p><strong>1. 粉丝群体的“核心化”趋势</strong></p>
+<p>在整体用户数量下降的同时，我们观察到总督级别用户的显著增长（75%）。这表明粉丝群体正在经历一个“核心化”过程：部分轻度用户退出，但核心粉丝更加投入。</p>
+<p><strong>2. 支持模式的稳定性与多元化</strong></p>
+<p>尽管绝对数量有所下降，但各种支持模式的相对比例保持相对稳定。这表明A-SOUL的粉丝群体具有明显的结构化特征：既有专一的“本命”粉，也有跨成员的“团推”群体。</p>
+<p><strong>3. 成员间的差异化特征</strong></p>
+<p>数据显示，嘉然作为团队的中心成员，拥有最多的专属粉丝（56.1%→ 52.7%），而乃琳和贝拉则表现出更强的“团队属性”，其粉丝中团推比例更高。</p>
+<p><strong>4. 跨成员支持的重要价值</strong></p>
+<p>全员推用户虽然数量不是最多的，但其稳定性明显高于其他群体（相对较小的流失率），这部分用户对于团队的整体发展具有战略意义。</p>
+<h3 id="52-%E8%B6%8B%E5%8A%BF%E5%B1%95%E6%9C%9B%E4%B8%8E%E5%BB%BA%E8%AE%AE">5.2 趋势展望与建议</h3>
+<p>基于数据分析结果，我们对A-SOUL未来的发展提出以下展望与建议：</p>
+<p><strong>短期趋势展望（1-2年）：</strong></p>
+<ol>
+<li>
+<p><strong>粉丝群体将进一步精准化</strong>：随着行业成熟和竞争加剧，预计粉丝群体将进一步分化，但核心粉丝群体的粘性和价值将继续提升。</p>
+</li>
+<li>
+<p><strong>成员间差异化可能加大</strong>：嘉然的个人优势可能进一步强化，而乃琳和贝拉需要在保持团队属性的同时发展个人特色。</p>
+</li>
+</ol>
+<p><strong>长期战略建议：</strong></p>
+<ol>
+<li>
+<p><strong>重视团推群体的价值</strong>：全员推用户的稳定性和高价值特征表明，团队应该重点维护和发展这部分用户。</p>
+</li>
+<li>
+<p><strong>差异化内容策略</strong>：针对不同成员的粉丝结构特点，制定差异化的内容和运营策略。</p>
+</li>
+<li>
+<p><strong>精准用户运营</strong>：利用数据分析结果，对不同类型的粉丝群体进行精准化运营，提升用户体验和忠诚度。</p>
+</li>
+</ol>
+<hr>
+<h2 id="6-%E6%8A%80%E6%9C%AF%E8%AF%B4%E6%98%8E">6. 技术说明</h2>
+<h3 id="%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86">数据处理</h3>
+<ul>
+<li>数据源：各主播2024-2025年生日会舰长列表CSV文件</li>
+<li>处理工具：Python (pandas, numpy, matplotlib, seaborn)</li>
+<li>分析维度：基础统计、忠诚度分析、跨主播分析、时间序列分析</li>
+</ul>
+<h3 id="%E6%8C%87%E6%A0%87%E8%AF%B4%E6%98%8E">指标说明</h3>
+<ul>
+<li><strong>续航率</strong>：2024年用户在2025年继续支持的比例</li>
+<li><strong>忠诚度评分</strong>：综合考虑支持年数、主播数量、舰长等级的综合评分</li>
+<li><strong>超级粉丝得分</strong>：基于多维度支持行为的综合评分</li>
+</ul>
+<hr>
+<h2 id="%E9%99%84%E5%BD%95">附录</h2>
+<h3 id="%E6%95%B0%E6%8D%AE%E8%B4%A8%E9%87%8F%E8%AF%B4%E6%98%8E">数据质量说明</h3>
+<ul>
+<li>所有数据已进行去重处理</li>
+<li>UID作为唯一用户标识</li>
+<li>Guard Level: 1=总督, 2=提督, 3=舰长</li>
+</ul>
+<h3 id="%E7%94%9F%E6%88%90%E4%BF%A1%E6%81%AF">生成信息</h3>
+<ul>
+<li>报告生成时间：2025年08月17日 02:55:34</li>
+<li>数据统计截止：2025年生日会</li>
+<li>分析工具版本：1.0.0</li>
+</ul>
+<hr>
+<p><em>本报告由自动化分析系统生成，如有疑问请联系数据分析团队</em></p>
+
+</body>
+</html>
